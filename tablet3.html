@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tablet Gama Baja - NeonTech</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        /* --- VARIABLES Y ESTILOS BASE --- */
+        :root {
+            --primary: #0d6efd;
+            --primary-hover: #0b5ed7;
+            --primary-light: #3d86ff;
+            --primary-glow: rgba(13, 110, 253, 0.25);
+            --bg-dark: #0c1a3d;
+            --card-bg: rgba(12, 26, 61, 0.4);
+            --text-light: #e3ecff;
+            --text-muted: #a3bffa;
+        }
+
+        * { margin:0; padding:0; box-sizing:border-box; }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0a1633 0%, #0f1e42 60%, #11284b 100%);
+            background-attachment: fixed;
+            color: var(--text-light);
+            min-height: 100vh;
+        }
+
+        header {
+            background: rgba(10,22,51,0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.2rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(13,110,253,0.4);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+        }
+
+        .container { max-width:1400px; margin:0 auto; padding:0 20px; }
+        .header-content { display:flex; justify-content:space-between; align-items:center; }
+        .logo { font-size:2rem; font-weight:800; color:white; text-decoration:none; }
+        .logo i { color:var(--primary-light); margin-right:8px; }
+
+        nav ul { display:flex; gap:2.5rem; list-style:none; }
+        nav a { color:#cfdfff; text-decoration:none; font-weight:500; position:relative; padding:8px 0; }
+        nav a::after { content:''; position:absolute; width:0; height:2px; bottom:-6px; left:0; background:var(--primary); transition:width .35s; }
+        nav a:hover { color:var(--primary-light); }
+        nav a:hover::after { width:100%; }
+
+        /* --- ESTILOS DEL CARRITO --- */
+        .cart-icon {
+            position: relative;
+            font-size: 1.8rem;
+            color: var(--primary-light);
+            cursor: pointer;
+        }
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -12px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+        .cart-tooltip {
+            position: absolute;
+            top: 45px;
+            right: 0;
+            background: rgba(10,22,51,0.98);
+            border: 1px solid var(--primary);
+            border-radius: 16px;
+            padding: 20px;
+            min-width: 320px;
+            display: none;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+            text-align: center;
+            z-index: 1001;
+        }
+        .cart-icon:hover .cart-tooltip { display: block; }
+
+        .cart-item { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            margin: 12px 0; 
+            font-size: 0.95rem; 
+        }
+
+        .btn-eliminar {
+            background: #ff4d4d;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 26px;
+            height: 26px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+        }
+        .btn-eliminar:hover { background: #ff1a1a; transform: scale(1.1); }
+
+        .cart-total { margin: 15px 0; font-size: 1.3rem; font-weight: bold; color: var(--primary-light); }
+
+        .btn-pagar {
+            background: linear-gradient(90deg, #00ff88, #00d4ff);
+            color: #0a1633;
+            border: none;
+            padding: 12px;
+            border-radius: 50px;
+            font-weight: 800;
+            cursor: pointer;
+            width: 100%;
+            display: block;
+            text-decoration: none;
+            transition: 0.4s;
+        }
+
+        /* --- PRODUCTOS --- */
+        .main { padding:140px 20px 100px; text-align:center; }
+        h1 { font-size:3.6rem; font-weight:800; margin-bottom:60px; color:white; }
+
+        .productos {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .producto {
+            background: var(--card-bg);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(13,110,253,0.3);
+            border-radius: 22px;
+            overflow: hidden;
+            text-align: center;
+            transition: all 0.4s ease;
+        }
+        .producto:hover { transform: translateY(-16px); border-color: rgba(13,110,253,0.6); }
+        .producto img { width:100%; height:230px; object-fit:contain; padding:20px; transition: transform 0.4s; }
+        .producto:hover img { transform: scale(1.08); }
+        .producto h3 { font-size:1.4rem; color:white; margin:10px; }
+        .precio { font-size:2.1rem; font-weight:900; color:var(--primary-light); margin:12px 0; }
+        
+        .btn-carrito {
+            background:var(--primary);
+            color:white;
+            border:none;
+            padding:15px;
+            border-radius:50px;
+            cursor:pointer;
+            width:88%;
+            margin:15px auto 20px;
+            font-weight:700;
+            transition:all .35s;
+        }
+        .btn-carrito:hover { background: var(--primary-hover); transform: translateY(-3px); box-shadow: 0 10px 20px rgba(13,110,253,0.3); }
+
+        footer {
+            background:rgba(10,22,51,0.95);
+            border-top:1px solid rgba(13,110,253,0.4);
+            color:var(--text-muted);
+            text-align:center;
+            padding:60px 20px;
+            margin-top:120px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-content">
+            <a href="index.php" class="logo"><i class="fas fa-microchip"></i> NeonTech</a>
+            <nav>
+                <ul>
+                    <li><a href="prueba2.html">Inicio</a></li>
+                    <li><a href="prueba5.html">Telefono</a></li>
+                    <li><a href="">Tablet</a></li>
+                    <li><a href="computadora3.html">Computadora</a></li>
+                </ul>
+            </nav>
+            <div class="cart-icon">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count" id="cart-count">0</span>
+                <div class="cart-tooltip">
+                    <h3>Tu Carrito Neon 🚀</h3>
+                    <div id="cart-items"></div>
+                    <div class="cart-total" id="cart-total">Total: $0 USD</div>
+                    <button id="btn-pagar" class="btn-pagar">PAGAR</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container main">
+        <h1>Tablet - Gama Baja</h1>
+
+        <div class="productos">
+
+            <div class="producto">
+                <img src="img 2\Samsung Galaxy Tab A9+ (11).png" alt="Samsung Galaxy Tab A9+">
+                <h3>Samsung Galaxy Tab A9+ (11")</h3>
+                <div class="precio">$180 USD</div>
+                <button class="btn-carrito" onclick="agregarAlCarrito('Samsung Galaxy Tab A9+', 180)">Agregar al carrito</button>
+            </div>
+
+            <div class="producto">
+                <img src="img 2\Xiaomi Pad 6S Pro.png" alt="Xiaomi Redmi Pad SE">
+                <h3>Xiaomi Redmi Pad SE (11")</h3>
+                <div class="precio">$150 USD</div>
+                <button class="btn-carrito" onclick="agregarAlCarrito('Xiaomi Redmi Pad SE', 150)">Agregar al carrito</button>
+            </div>
+
+            <div class="producto">
+                <img src="img 2\Lenovo Tab M10 Plus (3rd Gen).png" alt="Lenovo Tab M10 Plus">
+                <h3>Lenovo Tab M10 Plus (3rd Gen)</h3>
+                <div class="precio">$160 USD</div>
+                <button class="btn-carrito" onclick="agregarAlCarrito('Lenovo Tab M10 Plus', 160)">Agregar al carrito</button>
+            </div>
+
+            <div class="producto">
+                <img src="img 2\Amazon Fire HD 10 (2025).png" alt="Amazon Fire HD 10">
+                <h3>Amazon Fire HD 10 (2025)</h3>
+                <div class="precio">$140 USD</div>
+                <button class="btn-carrito" onclick="agregarAlCarrito('Amazon Fire HD 10', 140)">Agregar al carrito</button>
+            </div>
+
+            <div class="producto">
+                <img src="img 2\Huawei MatePad SE 11.png" alt="Huawei MatePad SE">
+                <h3>Huawei MatePad SE 11"</h3>
+                <div class="precio">$200 USD</div>
+                <button class="btn-carrito" onclick="agregarAlCarrito('Huawei MatePad SE 11', 200)">Agregar al carrito</button>
+            </div>
+
+            <div class="producto">
+                <img src="img 2\Samsung Galaxy Tab A9 (8.7).png" alt="Samsung Galaxy Tab A9">
+                <h3>Samsung Galaxy Tab A9 (8.7")</h3>
+                <div class="precio">$120 USD</div>
+                <button class="btn-carrito" onclick="agregarAlCarrito('Samsung Galaxy Tab A9 (8.7)', 120)">Agregar al carrito</button>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2025 NeonTech - Todos los derechos reservados</p>
+    </footer>
+
+    <script>
+        // LÓGICA DEL CARRITO UNIFICADA
+        let carrito = JSON.parse(localStorage.getItem('neonCarrito')) || [];
+
+        function guardarCarrito() {
+            localStorage.setItem('neonCarrito', JSON.stringify(carrito));
+            actualizarVistaCarrito();
+        }
+
+        function agregarAlCarrito(nombre, precio) {
+            const existente = carrito.find(item => item.nombre === nombre);
+            if (existente) {
+                existente.cantidad += 1;
+            } else {
+                carrito.push({ nombre, precio: parseFloat(precio), cantidad: 1 });
+            }
+            guardarCarrito();
+            alert(`¡${nombre} añadido! ✨`);
+        }
+
+        function eliminarDelCarrito(nombre) {
+            carrito = carrito.filter(item => item.nombre !== nombre);
+            guardarCarrito();
+        }
+
+        function actualizarVistaCarrito() {
+            const conteoEl = document.getElementById('cart-count');
+            const itemsEl = document.getElementById('cart-items');
+            const totalEl = document.getElementById('cart-total');
+
+            if (!conteoEl || !itemsEl || !totalEl) return;
+
+            const totalItems = carrito.reduce((sum, item) => sum + item.cantidad, 0);
+            conteoEl.textContent = totalItems;
+
+            let html = '';
+            let totalDinero = 0;
+
+            carrito.forEach(item => {
+                const subtotal = item.precio * item.cantidad;
+                totalDinero += subtotal;
+                html += `
+                    <div class="cart-item">
+                        <span style="text-align:left;">${item.nombre} x ${item.cantidad}</span>
+                        <div style="display:flex; align-items:center; gap:12px;">
+                            <span style="font-weight:bold; color:#00ff88;">$${subtotal}</span>
+                            <button class="btn-eliminar" onclick="eliminarDelCarrito('${item.nombre.replace(/'/g, "\\'")}')">×</button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            itemsEl.innerHTML = html || '<p>¡Carrito vacío! 😢</p>';
+            totalEl.textContent = `Total: $${totalDinero.toFixed(0)} USD`;
+        }
+
+        document.addEventListener('DOMContentLoaded', actualizarVistaCarrito);
+
+
+document.getElementById('btn-pagar').addEventListener('click', function(e) {
+    e.preventDefault();
+
+    if (carrito.length === 0) {
+        alert("El carrito está vacío 😕");
+        return;
+    }
+
+    // Guardamos una copia especial para la venta
+    localStorage.setItem('carritoParaVenta', JSON.stringify(carrito));
+
+    // ¡Vamos a la página de pago/venta!
+    window.location.href = "venta.php";
+});
+
+    </script>
+</body>
+</html>

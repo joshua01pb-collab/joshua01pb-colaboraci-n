@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeonTech - Tienda Tecnológica</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #0d6efd;
+            --primary-hover: #0b5ed7;
+            --primary-light: #3d86ff;
+            --primary-glow: rgba(13, 110, 253, 0.25);
+            --primary-glow-strong: rgba(13, 110, 253, 0.4);
+            --bg-dark: #0c1a3d;
+            --bg-darker: #0a1633;
+            --card-bg: rgba(12, 26, 61, 0.4);
+            --text-light: #e3ecff;
+            --text-muted: #a3bffa;
+            --success: #00b359;
+            --warning: #ff9100;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0a1633 0%, #0f1e42 60%, #11284b 100%);
+            background-attachment: fixed;
+            color: var(--text-light);
+            min-height: 100vh;
+        }
+
+        header {
+            background: rgba(10, 22, 51, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.2rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(13, 110, 253, 0.4);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+        }
+
+        .container { max-width: 1400px; margin: 0 auto; padding: 0 20px; }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            color: white;
+            text-decoration: none;
+        }
+
+        .logo i { color: var(--primary-light); }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        nav ul li a {
+            color: #cfdfff;
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            padding: 8px 0;
+            transition: color 0.3s;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0; height: 2px;
+            bottom: -6px; left: 0;
+            background: var(--primary);
+            transition: width 0.35s;
+        }
+
+        nav ul li a:hover { color: var(--primary-light); }
+        nav ul li a:hover::after { width: 100%; }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            color: white;
+            cursor: pointer;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(10,22,51,0.85), rgba(10,22,51,0.92)),
+                        url('https://images.unsplash.com/photo-1468495244123-6c6c332eeece?w=1920') center/cover no-repeat;
+            background-attachment: fixed;
+            text-align: center;
+            padding: 200px 20px 120px;
+            margin-top: 70px;
+        }
+
+        .hero h1 {
+            font-size: 4.2rem;
+            font-weight: 800;
+            margin-bottom: 1.2rem;
+            color: white;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.35rem;
+            max-width: 800px;
+            margin: 0 auto 2.5rem;
+            opacity: 0.9;
+        }
+
+        .btn {
+            color: white;
+            padding: 16px 32px;
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.35s;
+            display: block;
+            width: 100%;
+            text-align: center;
+            font-size: 1.1rem;
+            margin-top: 1.8rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-4px);
+        }
+
+        .btn-alta   { background: #6359eb; box-shadow: 0 8px 25px rgba(99, 89, 235, 0.4); }
+        .btn-alta:hover   { background: #5148d0; }
+        .btn-media  { background: #e67e22; box-shadow: 0 8px 25px rgba(230, 126, 34, 0.4); }
+        .btn-media:hover  { background: #d35400; }
+        .btn-baja   { background: #27ae60; box-shadow: 0 8px 25px rgba(39, 174, 96, 0.4); }
+        .btn-baja:hover   { background: #219653; }
+
+        .section { padding: 100px 0; }
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 3.5rem;
+            color: white;
+        }
+
+        .categorias {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 35px;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(13, 110, 253, 0.3);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            transition: all 0.4s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-12px);
+            border-color: rgba(13, 110, 253, 0.6);
+            box-shadow: 0 25px 60px rgba(0,0,0,0.45);
+        }
+
+        .card-header {
+            height: 200px;
+            position: relative;
+        }
+
+        .card-header.alta { background: linear-gradient(135deg, #6359eb, #5148d0); }
+        .card-header.media { background: linear-gradient(135deg, #f093fb, #f5576c); }
+        .card-header.baja { background: linear-gradient(135deg, #4facfe, #00f2fe); }
+
+        .card-header i {
+            font-size: 8rem;
+            color: rgba(255,255,255,0.12);
+            position: absolute;
+            bottom: -25px;
+            right: -25px;
+        }
+
+        .card-body { padding: 30px; }
+        .card-title {
+            font-size: 1.85rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            color: white;
+        }
+
+        .badge {
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            display: inline-block;
+            margin: 0.6rem 0 1.5rem 0;
+        }
+
+        .alta { background: #6359eb; color: white; }
+        .media { background: #ff9100; color: #000; }
+        .baja { background: #00b359; color: white; }
+
+        footer {
+            background: rgba(10, 22, 51, 0.95);
+            border-top: 1px solid rgba(13, 110, 253, 0.4);
+            color: var(--text-muted);
+            text-align: center;
+            padding: 70px 20px;
+            margin-top: 80px;
+        }
+
+        @media (max-width: 992px) {
+            nav ul {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: 100vh;
+                background: rgba(10, 22, 51, 0.98);
+                backdrop-filter: blur(12px);
+                flex-direction: column;
+                justify-content: start;
+                align-items: center;
+                padding-top: 4rem;
+                transition: left 0.4s ease;
+                gap: 2.5rem;
+            }
+            nav ul.active { left: 0; }
+            .menu-toggle { display: block; }
+            .hero h1 { font-size: 3.4rem; }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 { font-size: 2.8rem; }
+            .hero { padding: 160px 20px 100px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-content">
+            <a href="index.php" class="logo"><i class="fas fa-microchip"></i> NeonTech</a>
+            <nav>
+                <ul id="nav-menu">
+                    <li><a href="index.php">Inicio</a></li>
+                    <li><a href="prueba3.html">Gama Alta</a></li>
+                    <li><a href="prueba4.html">Gama Media</a></li>
+                    <li><a href="prueba5.html">Gama Baja</a></li>
+                </ul>
+                <button class="menu-toggle" id="menu-btn">☰</button>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>La Mejor Tecnología al Mejor Precio</h1>
+            <p>Smartphones, laptops y accesorios en todas las gamas. ¡Envíos a todo el país!</p>
+            <a href="#categorias" class="btn" style="background: var(--primary); width: auto; display: inline-block;">Explorar Categorías</a>
+        </div>
+    </section>
+
+    <section class="section" id="categorias">
+        <div class="container">
+            <h2 class="section-title">Elige tu Gama</h2>
+            <div class="categorias">
+                <div class="card">
+                    <div class="card-header alta"><i class="fas fa-crown"></i></div>
+                    <div class="card-body">
+                        <h3 class="card-title">Gama Alta</h3>
+                        <span class="badge alta">Premium</span>
+                        <p>Lo último del mercado: iPhone 16 Pro, Galaxy S25 Ultra, MacBook Pro M4...</p>
+                        <a href="prueba3.html" class="btn btn-alta">Ver TODA la Gama Alta →</a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header media"><i class="fas fa-star"></i></div>
+                    <div class="card-body">
+                        <h3 class="card-title">Gama Media</h3>
+                        <span class="badge media">Equilibrada</span>
+                        <p>Pixel 8a, Xiaomi 14T, Galaxy A55, laptops gaming económicos...</p>
+                        <a href="prueba4.html" class="btn btn-media">Ver TODA la Gama Media →</a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header baja"><i class="fas fa-gem"></i></div>
+                    <div class="card-body">
+                        <h3 class="card-title">Gama Baja</h3>
+                        <span class="badge baja">Económica</span>
+                        <p>Motos, Redmi, Samsung A-series básicos. Ideal para uso diario.</p>
+                        <a href="prueba5.html" class="btn btn-baja">Ver TODA la Gama Baja →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p><i class="fas fa-microchip"></i> NeonTech © 2025 - Todos los derechos reservados</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('menu-btn').addEventListener('click', function() {
+            document.getElementById('nav-menu').classList.toggle('active');
+        });
+    </script>
+
+</body>
+</html>
